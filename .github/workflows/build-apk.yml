@@ -23,16 +23,23 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Prepare www folder
+      - name: Prepare www & Capacitor config
         run: |
+          test -f index.html
           mkdir -p www
           cp index.html www/index.html
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.zayvo.app",
+            "appName": "ZAYVO",
+            "webDir": "www"
+          }
+          EOF
 
-      - name: Init Capacitor & Android
+      - name: Install Capacitor & Android
         run: |
           npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init ZAYVO com.zayvo.app --web-dir www
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
           npx cap add android
           npx cap sync android
 
